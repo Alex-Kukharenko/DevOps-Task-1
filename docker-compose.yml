@@ -1,0 +1,16 @@
+services:
+  app:
+    image: alexkukharenko/landing-app-node:1.0.0
+    restart: unless-stopped
+    expose:
+      - "3000"
+    environment:
+      - PORT=3000
+
+  nginx:
+    image: alexkukharenko/landing-app-nginx:1.0.0
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    depends_on:
+      - app
